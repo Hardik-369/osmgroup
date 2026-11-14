@@ -8,6 +8,7 @@ import { Divider } from '@astryxdesign/core/Divider';
 import { motion, useReducedMotion } from 'motion/react';
 import { Building2 } from 'lucide-react';
 import type { GroupStats } from '../utils/directory';
+import heroCampusImg from '../assets/images/hero_osm_group_1794660732081.jpg';
 
 interface HeroSectionProps {
   stats: GroupStats;
@@ -98,7 +99,7 @@ export function HeroSection({
             <figure className="relative h-full min-h-[280px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background-muted)] sm:min-h-[380px] lg:min-h-[460px]">
               {!imageError ? (
                 <img
-                  src="/src/assets/images/hero_osm_group_1794660732081.jpg"
+                  src={heroCampusImg}
                   alt="Modern architectural corporate headquarters campus representing the OSM Group"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}

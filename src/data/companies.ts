@@ -57,7 +57,6 @@ export const SECTORS: SectorDefinition[] = [
     shortName: 'Infrastructure',
     summary:
       'Civil engineering, commercial and residential development, earthmoving operations, and urban buildcon ventures anchored across Pune, Solapur, Latur, Navi Mumbai, and Surat.',
-    image: '/src/assets/images/sector_infrastructure_1794660731919.jpg',
     imageAlt: 'Modern civil infrastructure and commercial structural engineering hub',
     capabilities: [
       'Commercial & Residential Real Estate Development',
@@ -74,7 +73,6 @@ export const SECTORS: SectorDefinition[] = [
     shortName: 'Agro & Dairy',
     summary:
       'Integrated dairy farming, milk and food processing, pulse and grain cultivation, and agricultural input supply spanning Maharashtra’s farming belts in Latur, Solapur, Kopargaon, and Nanded.',
-    image: '/src/assets/images/sector_agro_dairy_1794660733654.jpg',
     imageAlt: 'Modern integrated dairy processing facility surrounded by green farmland',
     capabilities: [
       'Integrated Dairy Farming & Milk Processing',
@@ -91,7 +89,6 @@ export const SECTORS: SectorDefinition[] = [
     shortName: 'Technology & Electronics',
     summary:
       'Software consultancy, IT-enabled services, 4D industrial design, electronic machinery, semiconductor systems, and power-circuit manufacturing centered in Pune and Hyderabad.',
-    image: '/src/assets/images/sector_tech_energy_1794660733567.jpg',
     imageAlt: 'Precision electronics and photovoltaic solar engineering workspace',
     capabilities: [
       'Software Publishing & Enterprise IT Consultancy',
@@ -108,7 +105,6 @@ export const SECTORS: SectorDefinition[] = [
     shortName: 'Healthcare & Life Sciences',
     summary:
       'Multispeciality hospital infrastructure, clinical laboratories, natural sciences R&D, medical diagnostics, and pharmaceutical distribution serving Pune and Solapur.',
-    image: '/src/assets/images/sector_healthcare_life_1794660733532.jpg',
     imageAlt: 'Modern multispeciality hospital and medical research atrium in daylight',
     capabilities: [
       'Multispeciality Hospital & Clinical Care',

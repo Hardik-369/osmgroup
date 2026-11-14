@@ -8,6 +8,17 @@ import { HStack } from '@astryxdesign/core/HStack';
 import { Divider } from '@astryxdesign/core/Divider';
 import { Layers } from 'lucide-react';
 import type { SectorDefinition, SectorId } from '../data/companies';
+import sectorInfrastructureImg from '../assets/images/sector_infrastructure_1794660731919.jpg';
+import sectorAgroDairyImg from '../assets/images/sector_agro_dairy_1794660733654.jpg';
+import sectorTechEnergyImg from '../assets/images/sector_tech_energy_1794660733567.jpg';
+import sectorHealthcareImg from '../assets/images/sector_healthcare_life_1794660733532.jpg';
+
+const SECTOR_IMAGES: Partial<Record<SectorId, string>> = {
+  infrastructure: sectorInfrastructureImg,
+  'agro-dairy': sectorAgroDairyImg,
+  technology: sectorTechEnergyImg,
+  healthcare: sectorHealthcareImg,
+};
 
 interface IndustryPortfolioProps {
   sectors: SectorDefinition[];
@@ -51,14 +62,15 @@ export function IndustryPortfolio({
           {featuredSectors.map((sector) => {
             const count = sectorCounts[sector.id];
             const hasImageError = Boolean(failedImages[sector.id]);
+            const sectorImage = SECTOR_IMAGES[sector.id] ?? sector.image;
 
             return (
               <Card key={sector.id} padding={0} className="overflow-hidden">
                 <div className="grid h-full grid-cols-1 sm:grid-cols-12">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-background-muted)] sm:col-span-5 sm:aspect-auto sm:h-full">
-                    {sector.image && !hasImageError ? (
+                    {sectorImage && !hasImageError ? (
                       <img
-                        src={sector.image}
+                        src={sectorImage}
                         alt={sector.imageAlt ?? sector.name}
                         referrerPolicy="no-referrer"
                         loading="lazy"
