@@ -87,7 +87,7 @@ export function ContactAndFooter({
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]"
+        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]/78"
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -273,7 +273,7 @@ export function ContactAndFooter({
         </div>
       </section>
 
-      <footer className="bg-[var(--color-background-default)]">
+      <footer className="bg-[var(--color-background-default)]/84">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <RevealOnScroll delay={0} className="md:col-span-4">
@@ -303,6 +303,7 @@ export function ContactAndFooter({
                 {[
                   { id: 'about', label: 'About' },
                   { id: 'industries', label: 'Verticals' },
+                  { id: 'gallery', label: '3D Gallery' },
                   { id: 'showcase', label: 'Corridor' },
                   { id: 'timeline', label: 'Timeline' },
                   { id: 'directory', label: 'Directory' },

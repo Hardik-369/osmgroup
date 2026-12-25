@@ -9,10 +9,12 @@ import {
   type DirectoryFilters,
 } from './utils/directory';
 import { ScrollProgressBar } from './components/ScrollMotion';
+import { WebGLBackground } from './components/WebGLBackground';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutAndOverview } from './components/AboutAndOverview';
 import { IndustryPortfolio } from './components/IndustryPortfolio';
+import { HorizontalShowcaseSection } from './components/HorizontalShowcaseSection';
 import { SectorShowcaseSection } from './components/SectorShowcaseSection';
 import { GrowthTimelineAndFaq } from './components/GrowthTimelineAndFaq';
 import { DirectorySection } from './components/DirectorySection';
@@ -26,6 +28,7 @@ const SECTION_IDS = [
   'about',
   'overview',
   'industries',
+  'gallery',
   'showcase',
   'timeline',
   'focus-verticals',
@@ -144,24 +147,32 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--color-background-default)] text-[var(--color-text-primary)]">
-        <ScrollProgressBar />
-        <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+      <div className="relative min-h-screen overflow-x-clip bg-[var(--color-background-default)] text-[var(--color-text-primary)]">
+        <WebGLBackground />
+        <div className="relative z-10">
+          <ScrollProgressBar />
+          <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-        <main id="main-content">
-          <HeroSection
-            stats={stats}
-            onExploreDirectory={() => scrollToSection('directory')}
-            onExploreIndustries={() => scrollToSection('industries')}
-          />
+          <main id="main-content" className="overflow-x-clip">
+            <HeroSection
+              stats={stats}
+              onExploreDirectory={() => scrollToSection('directory')}
+              onExploreIndustries={() => scrollToSection('industries')}
+            />
 
-          <AboutAndOverview stats={stats} regionalCounts={regionalCounts} />
+            <AboutAndOverview stats={stats} regionalCounts={regionalCounts} />
 
-          <IndustryPortfolio
-            sectors={SECTORS}
-            sectorCounts={sectorCounts}
-            onSelectSector={handleSelectSectorAndScroll}
-          />
+            <IndustryPortfolio
+              sectors={SECTORS}
+              sectorCounts={sectorCounts}
+              onSelectSector={handleSelectSectorAndScroll}
+            />
+
+            <HorizontalShowcaseSection
+              sectorCounts={sectorCounts}
+              onFilterBySector={handleSelectSectorAndScroll}
+              onInspectCompany={handleInspectCompany}
+            />
 
           <SectorShowcaseSection
             sectorCounts={sectorCounts}
@@ -196,12 +207,13 @@ export default function App() {
           onSelectSectorAndScroll={handleSelectSectorAndScroll}
         />
 
-        <CompanyProfileDrawer
-          company={selectedCompany}
-          isOpen={drawerOpen}
-          onOpenChange={setDrawerOpen}
-          onEnquireCompany={handleEnquireCompany}
-        />
+          <CompanyProfileDrawer
+            company={selectedCompany}
+            isOpen={drawerOpen}
+            onOpenChange={setDrawerOpen}
+            onEnquireCompany={handleEnquireCompany}
+          />
+        </div>
       </div>
     </MotionConfig>
   );

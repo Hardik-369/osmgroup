@@ -43,7 +43,7 @@ export function IndustryPortfolio({
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-default)]"
+      className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-default)]/78"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-22">
         <RevealOnScroll variant="clip" className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">

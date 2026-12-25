@@ -16,7 +16,7 @@ export function AboutAndOverview({ stats, regionalCounts }: AboutAndOverviewProp
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-default)]"
+        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-default)]/76"
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -83,7 +83,7 @@ export function AboutAndOverview({ stats, regionalCounts }: AboutAndOverviewProp
       <section
         id="overview"
         aria-labelledby="overview-heading"
-        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]"
+        className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]/72"
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
