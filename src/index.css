@@ -8,9 +8,16 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+    font-family: var(--font-sans);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -22,17 +29,35 @@
   body {
     background-color: var(--color-background-default);
     color: var(--color-text-primary);
-    font-family: var(--font-family-body);
+    font-family: var(--font-sans);
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
+/* Override Astryx editorial display pairing cleanly via class utility */
 .font-editorial {
-  font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+  letter-spacing: -0.018em;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-display) !important;
+  font-style: italic;
+}
+
+.font-ui {
+  font-family: var(--font-sans) !important;
 }
 
 .font-tabular-mono {
-  font-family: "JetBrains Mono", var(--font-family-code);
+  font-family: var(--font-mono) !important;
   font-variant-numeric: tabular-nums;
+}
+
+/* Ensure crisp hairline rendering for GSAP rule reveals */
+[data-gsap-rule="true"] {
+  transform-origin: left center;
 }

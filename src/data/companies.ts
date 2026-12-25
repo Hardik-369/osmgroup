@@ -2,7 +2,9 @@ export type SectorId =
   | 'infrastructure'
   | 'agro-dairy'
   | 'technology'
+  | 'hospitals'
   | 'healthcare'
+  | 'education'
   | 'energy-chemicals'
   | 'textiles-manufacturing'
   | 'logistics-services';
@@ -26,6 +28,8 @@ export interface SectorDefinition {
   imageAlt?: string;
   capabilities: string[];
   connectedSectors: SectorId[];
+  isStrategicFocus?: boolean;
+  relatedSerials?: number[];
 }
 
 export interface CompanyEntity {
@@ -64,7 +68,7 @@ export const SECTORS: SectorDefinition[] = [
       'Earthmoving & Special Trade Construction',
       'Building Installation & Project Contracting',
     ],
-    connectedSectors: ['energy-chemicals', 'logistics-services', 'textiles-manufacturing'],
+    connectedSectors: ['energy-chemicals', 'logistics-services', 'hospitals', 'education'],
   },
   {
     id: 'agro-dairy',
@@ -96,27 +100,61 @@ export const SECTORS: SectorDefinition[] = [
       'Transformers, Motors & Techno-Circuit Manufacturing',
       '4D Engineering & Industrial Design Solutions',
     ],
-    connectedSectors: ['energy-chemicals', 'infrastructure', 'logistics-services'],
+    connectedSectors: ['energy-chemicals', 'infrastructure', 'education', 'hospitals'],
+  },
+  {
+    id: 'hospitals',
+    code: '04',
+    name: 'Hospitals & Clinical Care Delivery',
+    shortName: 'Hospitals',
+    summary:
+      'Dedicated multispeciality hospital infrastructure and clinical healthcare delivery registered under ROC Pune (NIC 85100 & 85110), expanding access to tertiary medical services and structured clinical research.',
+    imageAlt: 'Modern sandstone and glass multispeciality hospital campus in daylight',
+    capabilities: [
+      'Multispeciality Hospital Infrastructure (NIC 85110)',
+      'Clinical Healthcare Delivery & Wellness (NIC 85100)',
+      'Hospital-Linked Medical Research Operations',
+      'Specialty Care Planning in Pune & Pimpri-Chinchwad',
+    ],
+    connectedSectors: ['healthcare', 'education', 'infrastructure', 'technology'],
   },
   {
     id: 'healthcare',
-    code: '04',
-    name: 'Healthcare, Life Sciences & Diagnostics',
-    shortName: 'Healthcare & Life Sciences',
+    code: '05',
+    name: 'Life Sciences, Diagnostics & Pharmacy',
+    shortName: 'Diagnostics & Pharma',
     summary:
-      'Multispeciality hospital infrastructure, clinical laboratories, natural sciences R&D, medical diagnostics, and pharmaceutical distribution serving Pune and Solapur.',
-    imageAlt: 'Modern multispeciality hospital and medical research atrium in daylight',
+      'Natural sciences R&D, diagnostic laboratories, clinical testing, and pharmaceutical wholesale and retail distribution complementing the group’s hospital footprint.',
+    imageAlt: 'Modern life sciences diagnostic and medical research atrium in daylight',
     capabilities: [
-      'Multispeciality Hospital & Clinical Care',
       'Medical Research & Natural Sciences Diagnostics',
       'Clinical Laboratories & Testing Services',
       'Pharmaceutical Wholesale & Retail Supply',
+      'Diagnostic Protocol & Lab Support Operations',
     ],
-    connectedSectors: ['energy-chemicals', 'agro-dairy', 'technology'],
+    connectedSectors: ['hospitals', 'energy-chemicals', 'agro-dairy', 'technology'],
+  },
+  {
+    id: 'education',
+    code: '06',
+    name: 'Education, Training & Institutional Development',
+    shortName: 'Education & Training',
+    summary:
+      'Strategic focus vertical connecting workforce skill development, clinical research learning, and athletic training across OSM Group’s registered operating entities. No standalone school or university CIN appears in the 54-company PDF roster.',
+    imageAlt: 'Contemporary university and technical training campus with stone colonnade and glass atrium',
+    capabilities: [
+      'Workforce Skill & Management Advisory (#01)',
+      'Medical Research & Diagnostic Learning Linkages (#17)',
+      'Athletic Training & Youth Sports Facilities (#45)',
+      'Hospital-Linked Clinical Research Frameworks (#47)',
+    ],
+    connectedSectors: ['hospitals', 'healthcare', 'technology', 'logistics-services'],
+    isStrategicFocus: true,
+    relatedSerials: [1, 17, 45, 47],
   },
   {
     id: 'energy-chemicals',
-    code: '05',
+    code: '07',
     name: 'Energy, Chemicals, Petrochemicals & Mining',
     shortName: 'Energy & Chemicals',
     summary:
@@ -131,7 +169,7 @@ export const SECTORS: SectorDefinition[] = [
   },
   {
     id: 'textiles-manufacturing',
-    code: '06',
+    code: '08',
     name: 'Textiles, Industrial Machinery & Print',
     shortName: 'Textiles & Manufacturing',
     summary:
@@ -146,7 +184,7 @@ export const SECTORS: SectorDefinition[] = [
   },
   {
     id: 'logistics-services',
-    code: '07',
+    code: '09',
     name: 'Logistics, Workforce, Hospitality & Lifestyle',
     shortName: 'Logistics & Services',
     summary:
@@ -157,7 +195,7 @@ export const SECTORS: SectorDefinition[] = [
       'Hotels, Lodging & Hospitality Services',
       'Sports Club Facilities & Fine Jewellery Trade',
     ],
-    connectedSectors: ['agro-dairy', 'infrastructure', 'textiles-manufacturing'],
+    connectedSectors: ['agro-dairy', 'infrastructure', 'textiles-manufacturing', 'education'],
   },
 ];
 
@@ -872,7 +910,7 @@ export const COMPANIES: CompanyEntity[] = [
     serialNo: 43,
     id: 'osm-manomay-healthcare',
     name: 'OSM MANOMAY HEALTHCARE PRIVATE LIMITED',
-    sectorId: 'healthcare',
+    sectorId: 'hospitals',
     entityType: 'Private Limited',
     verificationStatus: 'verified-mca',
     cinOrLlpin: 'U85100PN2022PTC213726',
@@ -936,7 +974,7 @@ export const COMPANIES: CompanyEntity[] = [
     serialNo: 47,
     id: 'osm-multispeciality-hospital',
     name: 'OSM MULTISPECIALITY HOSPITAL AND RESEARCH CENTER PRIVATE LIMITED',
-    sectorId: 'healthcare',
+    sectorId: 'hospitals',
     entityType: 'Private Limited',
     verificationStatus: 'verified-mca',
     cinOrLlpin: 'U85110PN2022PTC214981',

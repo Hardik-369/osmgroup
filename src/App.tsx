@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { COMPANIES, SECTORS, type CompanyEntity, type SectorId } from './data/companies';
 import {
   filterCompanies,
@@ -7,10 +8,13 @@ import {
   getSectorCompanyCounts,
   type DirectoryFilters,
 } from './utils/directory';
+import { ScrollProgressBar } from './components/ScrollMotion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutAndOverview } from './components/AboutAndOverview';
 import { IndustryPortfolio } from './components/IndustryPortfolio';
+import { SectorShowcaseSection } from './components/SectorShowcaseSection';
+import { GrowthTimelineAndFaq } from './components/GrowthTimelineAndFaq';
 import { DirectorySection } from './components/DirectorySection';
 import { EcosystemSection } from './components/EcosystemSection';
 import { ValuesAndInnovation } from './components/ValuesAndInnovation';
@@ -22,6 +26,10 @@ const SECTION_IDS = [
   'about',
   'overview',
   'industries',
+  'showcase',
+  'timeline',
+  'focus-verticals',
+  'faq',
   'directory',
   'ecosystem',
   'values',
@@ -135,52 +143,66 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--color-background-default)] text-[var(--color-text-primary)]">
-      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--color-background-default)] text-[var(--color-text-primary)]">
+        <ScrollProgressBar />
+        <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      <main id="main-content">
-        <HeroSection
-          stats={stats}
-          onExploreDirectory={() => scrollToSection('directory')}
-          onExploreIndustries={() => scrollToSection('industries')}
+        <main id="main-content">
+          <HeroSection
+            stats={stats}
+            onExploreDirectory={() => scrollToSection('directory')}
+            onExploreIndustries={() => scrollToSection('industries')}
+          />
+
+          <AboutAndOverview stats={stats} regionalCounts={regionalCounts} />
+
+          <IndustryPortfolio
+            sectors={SECTORS}
+            sectorCounts={sectorCounts}
+            onSelectSector={handleSelectSectorAndScroll}
+          />
+
+          <SectorShowcaseSection
+            sectorCounts={sectorCounts}
+            onSelectSector={handleSelectSectorAndScroll}
+            onExploreTimeline={() => scrollToSection('timeline')}
+          />
+
+          <GrowthTimelineAndFaq
+            onInspectCompany={handleInspectCompany}
+            onSelectSector={handleSelectSectorAndScroll}
+          />
+
+          <DirectorySection
+            companies={filteredCompanies}
+            filters={filters}
+            onFiltersChange={setFilters}
+            onInspectCompany={handleInspectCompany}
+            totalCount={COMPANIES.length}
+          />
+
+          <EcosystemSection
+            onInspectCompany={handleInspectCompany}
+            onFilterBySector={handleSelectSectorAndScroll}
+          />
+
+          <ValuesAndInnovation onInspectCompany={handleInspectCompany} />
+        </main>
+
+        <ContactAndFooter
+          preselectedEntityName={enquiryEntityName}
+          onNavigate={scrollToSection}
+          onSelectSectorAndScroll={handleSelectSectorAndScroll}
         />
 
-        <AboutAndOverview stats={stats} regionalCounts={regionalCounts} />
-
-        <IndustryPortfolio
-          sectors={SECTORS}
-          sectorCounts={sectorCounts}
-          onSelectSector={handleSelectSectorAndScroll}
+        <CompanyProfileDrawer
+          company={selectedCompany}
+          isOpen={drawerOpen}
+          onOpenChange={setDrawerOpen}
+          onEnquireCompany={handleEnquireCompany}
         />
-
-        <DirectorySection
-          companies={filteredCompanies}
-          filters={filters}
-          onFiltersChange={setFilters}
-          onInspectCompany={handleInspectCompany}
-          totalCount={COMPANIES.length}
-        />
-
-        <EcosystemSection
-          onInspectCompany={handleInspectCompany}
-          onFilterBySector={handleSelectSectorAndScroll}
-        />
-
-        <ValuesAndInnovation onInspectCompany={handleInspectCompany} />
-      </main>
-
-      <ContactAndFooter
-        preselectedEntityName={enquiryEntityName}
-        onNavigate={scrollToSection}
-        onSelectSectorAndScroll={handleSelectSectorAndScroll}
-      />
-
-      <CompanyProfileDrawer
-        company={selectedCompany}
-        isOpen={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        onEnquireCompany={handleEnquireCompany}
-      />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

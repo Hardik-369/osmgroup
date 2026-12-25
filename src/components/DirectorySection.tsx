@@ -8,16 +8,24 @@ import { Table, proportional, pixel, type TableColumn } from '@astryxdesign/core
 import { Card } from '@astryxdesign/core/Card';
 import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
+import { Banner } from '@astryxdesign/core/Banner';
 import { VStack } from '@astryxdesign/core/VStack';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Divider } from '@astryxdesign/core/Divider';
-import { SECTORS, type CompanyEntity, type RegionHub, type SectorId } from '../data/companies';
+import {
+  COMPANIES,
+  SECTORS,
+  type CompanyEntity,
+  type RegionHub,
+  type SectorId,
+} from '../data/companies';
 import {
   formatSerialNumber,
   getDefaultFilters,
   getVerificationLabel,
   type DirectoryFilters,
 } from '../utils/directory';
+import { RevealOnScroll } from './ScrollMotion';
 
 interface DirectorySectionProps {
   companies: CompanyEntity[];
@@ -57,14 +65,25 @@ export function DirectorySection({
 
   const sectorOptions = useMemo(
     () => [
-      { value: 'all', label: `All 7 Sectors (${totalCount})` },
+      { value: 'all', label: `All ${SECTORS.length} Sectors (${totalCount})` },
       ...SECTORS.map((s) => ({
         value: s.id,
-        label: `${s.code}. ${s.shortName}`,
+        label: s.isStrategicFocus
+          ? `${s.code}. ${s.shortName} (Focus)`
+          : `${s.code}. ${s.shortName}`,
       })),
     ],
     [totalCount],
   );
+
+  const selectedEducationFocus = filters.sectorId === 'education';
+  const educationLinkedEntities = useMemo(() => {
+    const eduSector = SECTORS.find((s) => s.id === 'education');
+    const serials = eduSector?.relatedSerials ?? [];
+    return serials
+      .map((serial) => COMPANIES.find((c) => c.serialNo === serial))
+      .filter((c): c is CompanyEntity => Boolean(c));
+  }, []);
 
   const hasActiveFilters =
     filters.query.trim() !== '' ||
@@ -86,7 +105,7 @@ export function DirectorySection({
       },
       {
         key: 'name',
-        header: 'Registered / Listed Entity',
+        header: 'Entity',
         width: proportional(2.2, { minWidth: 240 }),
         renderCell: (row) => (
           <VStack gap={0.5}>
@@ -101,7 +120,7 @@ export function DirectorySection({
               {row.cinOrLlpin ? (
                 <span className="font-tabular-mono">{row.cinOrLlpin}</span>
               ) : (
-                'Group Roster Entity'
+                'Roster Entity'
               )}
               <span aria-hidden="true"> · </span>
               <span>{row.entityType}</span>
@@ -111,7 +130,7 @@ export function DirectorySection({
       },
       {
         key: 'sectorId',
-        header: 'Industry Vertical',
+        header: 'Vertical',
         width: proportional(1.4, { minWidth: 160 }),
         renderCell: (row) => (
           <Text type="supporting" className="text-sm text-[var(--color-text-primary)]">
@@ -121,7 +140,7 @@ export function DirectorySection({
       },
       {
         key: 'location',
-        header: 'Jurisdiction / Location',
+        header: 'Location',
         width: proportional(1.4, { minWidth: 160 }),
         renderCell: (row) => (
           <VStack gap={0.5}>
@@ -142,7 +161,7 @@ export function DirectorySection({
           <Badge
             label={
               row.verificationStatus === 'verified-web'
-                ? 'MCA + Official Web'
+                ? 'MCA + Web'
                 : row.verificationStatus === 'verified-mca'
                   ? 'Verified MCA'
                   : 'Group List'
@@ -186,24 +205,25 @@ export function DirectorySection({
       aria-labelledby="directory-heading"
       className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <VStack gap={3} className="max-w-2xl">
-            <Text type="label" color="secondary">
-              04 · Authoritative Company Registry
-            </Text>
-            <Heading level={2} id="directory-heading" textWrap="balance" className="font-editorial text-3xl sm:text-4xl">
-              Complete 54-Company Directory
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <RevealOnScroll variant="clip" className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <VStack gap={3} className="max-w-xl">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-text-secondary)] uppercase">
+              07 · Company Registry
+            </p>
+            <Heading
+              level={2}
+              id="directory-heading"
+              textWrap="balance"
+              className="font-editorial text-3xl leading-[1.05] sm:text-5xl"
+            >
+              54-Entity <span className="font-editorial-italic font-normal">Directory</span>
             </Heading>
-            <Text type="body" color="secondary" as="p" className="leading-relaxed">
-              Search, filter by industry or location, and open any company profile to inspect
-              verified MCA identifiers alongside clearly separated sector context.
-            </Text>
           </VStack>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Text type="supporting" hasTabularNumbers aria-live="polite">
-              Showing {companies.length} of {totalCount} entities
+            <Text type="supporting" hasTabularNumbers aria-live="polite" className="text-xs">
+              {companies.length} / {totalCount} entities
             </Text>
             <SegmentedControl
               label="Directory display view"
@@ -211,20 +231,23 @@ export function DirectorySection({
               onChange={(val) => setViewMode(val === 'cards' ? 'cards' : 'table')}
               size="sm"
             >
-              <SegmentedControlItem value="table" label="Registry Table" />
-              <SegmentedControlItem value="cards" label="Profile Cards" />
+              <SegmentedControlItem value="table" label="Table" />
+              <SegmentedControlItem value="cards" label="Cards" />
             </SegmentedControl>
           </div>
-        </div>
+        </RevealOnScroll>
 
-        <div className="mb-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background-surface)] p-4 sm:p-5">
+        <RevealOnScroll
+          delay={0.06}
+          className="mb-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-background-surface)] p-4 sm:p-5"
+        >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
             <div className="md:col-span-5">
               <TextInput
-                label="Search companies, CIN, city, or activity"
+                label="Search entity, CIN, or city"
                 type="search"
                 enterKeyHint="search"
-                placeholder="e.g. Dairy, Pune, U46101, OSM-SUMA..."
+                placeholder="Hospital, Dairy, Pune, U85110..."
                 startIcon="search"
                 hasClear
                 value={filters.query}
@@ -235,7 +258,7 @@ export function DirectorySection({
 
             <div className="md:col-span-4">
               <Selector
-                label="Industry Vertical"
+                label="Vertical"
                 options={sectorOptions}
                 value={filters.sectorId}
                 onChange={(val) =>
@@ -250,7 +273,7 @@ export function DirectorySection({
 
             <div className="md:col-span-3">
               <Selector
-                label="Regional Hub"
+                label="Region"
                 options={REGION_OPTIONS}
                 value={filters.regionHub}
                 onChange={(val) =>
@@ -268,7 +291,9 @@ export function DirectorySection({
 
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <HStack gap={3} wrap="wrap" vAlign="center">
-              <Text type="supporting">Provenance Filter:</Text>
+              <Text type="supporting" className="text-xs">
+                Provenance:
+              </Text>
               <SegmentedControl
                 label="Filter by verification provenance"
                 value={filters.verification}
@@ -282,31 +307,71 @@ export function DirectorySection({
               >
                 <SegmentedControlItem value="all" label="All (54)" />
                 <SegmentedControlItem value="verified" label="Verified MCA" />
-                <SegmentedControlItem value="pdf-only" label="Group List Only" />
+                <SegmentedControlItem value="pdf-only" label="Group List" />
               </SegmentedControl>
             </HStack>
 
             {hasActiveFilters ? (
               <Button
-                label="Reset All Filters"
+                label="Reset"
                 variant="ghost"
                 size="sm"
                 onClick={() => onFiltersChange(getDefaultFilters())}
               />
             ) : null}
           </div>
-        </div>
+        </RevealOnScroll>
 
-        {companies.length === 0 ? (
+        {companies.length === 0 && selectedEducationFocus ? (
+          <Card padding={6}>
+            <VStack gap={5}>
+              <Banner
+                status="info"
+                container="card"
+                collapsible={false}
+                title="Education & Training — Strategic Focus"
+                description="No standalone school or university CIN appears in the 54-company PDF roster. Inspect the four linked operating entities below."
+              />
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {educationLinkedEntities.map((entity) => (
+                  <Card key={entity.id} padding={4} className="flex flex-col justify-between">
+                    <VStack gap={2}>
+                      <Text type="supporting" className="font-tabular-mono text-xs">
+                        #{formatSerialNumber(entity.serialNo)} · {entity.location}
+                      </Text>
+                      <Heading level={4}>{entity.name}</Heading>
+                    </VStack>
+                    <div className="mt-4">
+                      <Button
+                        label="Inspect Profile"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => onInspectCompany(entity)}
+                      />
+                    </div>
+                  </Card>
+                ))}
+              </div>
+
+              <div>
+                <Button
+                  label="Show All 54 Entities"
+                  variant="primary"
+                  size="sm"
+                  onClick={() => onFiltersChange(getDefaultFilters())}
+                />
+              </div>
+            </VStack>
+          </Card>
+        ) : companies.length === 0 ? (
           <Card padding={8} className="text-center">
             <VStack gap={3} hAlign="center">
-              <Heading level={3}>No matching entities found</Heading>
-              <Text type="supporting" as="p" className="max-w-md">
-                No companies in the 54-entity OSM Group directory matched your current search or
-                filter criteria.
-              </Text>
+              <Heading level={3} className="font-editorial text-2xl">
+                No matching entities
+              </Heading>
               <Button
-                label="Clear Filters & Show All 54 Companies"
+                label="Show All 54 Companies"
                 variant="primary"
                 size="sm"
                 onClick={() => onFiltersChange(getDefaultFilters())}
@@ -314,26 +379,30 @@ export function DirectorySection({
             </VStack>
           </Card>
         ) : viewMode === 'table' ? (
-          <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background-surface)]">
-            <Table
-              data={tableRows}
-              columns={columns}
-              idKey="id"
-              density="balanced"
-              dividers="rows"
-              hasHover
-              rowCount={companies.length}
-            />
-          </div>
+          <RevealOnScroll delay={0.08}>
+            <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background-surface)]">
+              <Table
+                data={tableRows}
+                columns={columns}
+                idKey="id"
+                density="balanced"
+                dividers="rows"
+                hasHover
+                rowCount={companies.length}
+              />
+            </div>
+          </RevealOnScroll>
         ) : (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {companies.map((company) => (
-              <Card key={company.id} padding={5} className="flex flex-col justify-between">
+              <Card
+                key={company.id}
+                padding={5}
+                className="flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              >
                 <VStack gap={3}>
                   <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
-                    <span className="font-tabular-mono">
-                      Entity #{formatSerialNumber(company.serialNo)} · {company.location}
-                    </span>
+                    <span className="font-tabular-mono">#{formatSerialNumber(company.serialNo)}</span>
                     <span>{sectorNameMap.get(company.sectorId)}</span>
                   </div>
 
@@ -341,24 +410,19 @@ export function DirectorySection({
                     {company.name}
                   </Heading>
 
-                  <Text type="supporting" as="p" maxLines={3} className="leading-relaxed">
+                  <Text type="supporting" as="p" maxLines={2} className="text-xs leading-relaxed">
                     {company.verifiedActivity ?? company.inferredContext}
                   </Text>
                 </VStack>
 
-                <div className="mt-5">
+                <div className="mt-4">
                   <Divider className="mb-3" />
                   <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-tabular-mono truncate text-xs font-medium text-[var(--color-text-primary)]">
-                        {company.cinOrLlpin ?? getVerificationLabel(company.verificationStatus)}
-                      </p>
-                      <Text type="supporting" className="text-xs">
-                        {company.roc ?? company.entityType}
-                      </Text>
-                    </div>
+                    <p className="font-tabular-mono truncate text-xs font-medium text-[var(--color-text-primary)]">
+                      {company.cinOrLlpin ?? getVerificationLabel(company.verificationStatus)}
+                    </p>
                     <Button
-                      label="View Profile"
+                      label="Profile"
                       variant="secondary"
                       size="sm"
                       onClick={() => onInspectCompany(company)}

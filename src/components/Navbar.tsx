@@ -20,9 +20,9 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', href: '#about' },
   { id: 'industries', label: 'Industries', href: '#industries' },
+  { id: 'timeline', label: 'Timeline', href: '#timeline' },
   { id: 'directory', label: 'Directory', href: '#directory' },
   { id: 'ecosystem', label: 'Ecosystem', href: '#ecosystem' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 interface NavbarProps {
@@ -51,7 +51,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 e.preventDefault();
                 handleLinkClick('hero');
               }}
-              className="whitespace-nowrap shrink-0 text-lg font-semibold tracking-tight text-[var(--color-text-primary)] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-border-blue)]"
+              className="font-editorial whitespace-nowrap shrink-0 text-2xl font-semibold tracking-tight text-[var(--color-text-primary)] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-border-blue)]"
             >
               OSM Group
             </a>

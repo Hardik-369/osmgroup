@@ -44,17 +44,20 @@ test('dataset excludes sensitive banking, account, and personal director fields'
   }
 });
 
-test('sector counts sum to 54 across all 7 industry sectors', () => {
+test('sector counts sum to 54 across all 9 industry sectors', () => {
   const counts = getSectorCompanyCounts(COMPANIES);
   const sum = Object.values(counts).reduce((acc, n) => acc + n, 0);
   assert.equal(sum, 54);
-  assert.equal(SECTORS.length, 7);
+  assert.equal(SECTORS.length, 9);
+  assert.equal(counts.hospitals, 2);
+  assert.equal(counts.healthcare, 4);
+  assert.equal(counts.education, 0);
 });
 
 test('group stats compute verified totals accurately', () => {
   const stats = getGroupStats(COMPANIES);
   assert.equal(stats.totalCompanies, 54);
-  assert.equal(stats.sectorCount, 7);
+  assert.equal(stats.sectorCount, 9);
   assert.equal(stats.mcaVerifiedCount + stats.pdfOnlyCount, 54);
   assert.ok(stats.statesCount >= 3);
 });

@@ -16,6 +16,7 @@ import {
   validateEnquiry,
   type EnquiryPayload,
 } from '../utils/directory';
+import { AnimatedRule, RevealOnScroll } from './ScrollMotion';
 
 interface ContactAndFooterProps {
   preselectedEntityName: string | null;
@@ -88,82 +89,72 @@ export function ContactAndFooter({
         aria-labelledby="contact-heading"
         className="scroll-mt-16 border-b border-[var(--color-border)] bg-[var(--color-background-muted)]"
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <RevealOnScroll variant="left" className="lg:col-span-5">
               <VStack gap={5}>
-                <Text type="label" color="secondary">
-                  08 · Contact &amp; Business Enquiries
-                </Text>
-                <Heading level={2} id="contact-heading" textWrap="balance" className="font-editorial text-3xl sm:text-4xl">
-                  Connect With OSM Group Ventures
+                <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-text-secondary)] uppercase">
+                  11 · Corporate Enquiry
+                </p>
+                <Heading
+                  level={2}
+                  id="contact-heading"
+                  textWrap="balance"
+                  className="font-editorial text-3xl leading-[1.06] sm:text-5xl"
+                >
+                  Connect With <span className="font-editorial-italic font-normal">OSM Group</span>
                 </Heading>
-                <Text type="body" color="secondary" as="p" className="leading-relaxed">
-                  Operating subsidiaries maintain independent statutory registrations across ROC
-                  Pune, ROC Mumbai, ROC Bangalore, ROC Hyderabad, and ROC Ahmedabad. Verified
-                  public contact details are published below exactly as documented in open records.
-                </Text>
+                <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  Subsidiaries hold independent statutory registrations across five ROC
+                  jurisdictions. Verified public contact details appear below.
+                </p>
 
-                <Divider />
+                <AnimatedRule />
 
-                <VStack gap={3}>
-                  <Text type="label" color="secondary">
-                    Verified Official Operating Contact
-                  </Text>
-                  <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background-surface)] p-4">
-                    <VStack gap={2}>
-                      <Heading level={4}>
-                        OSM Integrated Dairy Farms Private Limited (#53)
-                      </Heading>
-                      <Text type="supporting" as="p">
-                        Saikrupa, Near Sambhaji Maharaj Statue, Indira Path, Kopargaon, Dist.
-                        Ahilyanagar (Ahmednagar), Maharashtra – 423602, India
-                      </Text>
-                      <HStack gap={4} wrap="wrap" className="pt-1 text-sm">
-                        <Link href="mailto:info@osmdairyfarms.com">info@osmdairyfarms.com</Link>
-                        <Link href="https://osmdairyfarms.com" isExternalLink>
-                          osmdairyfarms.com
-                        </Link>
-                      </HStack>
-                    </VStack>
-                  </div>
-                </VStack>
-
-                <VStack gap={2}>
-                  <Text type="label" color="secondary">
-                    Verified Corporate Jurisdictions
-                  </Text>
-                  <Text type="supporting" as="p" className="leading-relaxed">
-                    Registered office clusters operate in Pune (Pimple Nilakh, Warje, Rahatani,
-                    Bhosari, Pashan, Kuruli), Solapur &amp; Latur, Navi Mumbai &amp; Thane,
-                    Kopargaon, Nanded, Secunderabad (Hyderabad), Bengaluru, and Surat. No single
-                    consolidated group-wide telephone number is published in public directories.
-                  </Text>
-                </VStack>
+                <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background-surface)] p-4">
+                  <VStack gap={2}>
+                    <p className="text-[11px] font-semibold tracking-[0.12em] text-[var(--color-text-secondary)] uppercase">
+                      Verified Operating Contact (#53)
+                    </p>
+                    <h3 className="font-editorial text-xl font-medium text-[var(--color-text-primary)]">
+                      OSM Integrated Dairy Farms Pvt. Ltd.
+                    </h3>
+                    <Text type="supporting" as="p" className="text-xs leading-relaxed">
+                      Saikrupa, Indira Path, Kopargaon, Ahilyanagar, Maharashtra – 423602
+                    </Text>
+                    <HStack gap={4} wrap="wrap" className="pt-1 text-xs">
+                      <Link href="mailto:info@osmdairyfarms.com">info@osmdairyfarms.com</Link>
+                      <Link href="https://osmdairyfarms.com" isExternalLink>
+                        osmdairyfarms.com
+                      </Link>
+                    </HStack>
+                  </VStack>
+                </div>
               </VStack>
-            </div>
+            </RevealOnScroll>
 
-            <div className="lg:col-span-7">
+            <RevealOnScroll variant="right" delay={0.08} className="lg:col-span-7">
               <Card padding={6}>
                 {submittedPayload ? (
                   <VStack gap={4} data-testid="enquiry-confirmation">
                     <Text type="label" color="accent">
                       Enquiry Recorded
                     </Text>
-                    <Heading level={3}>Thank you, {submittedPayload.fullName}.</Heading>
-                    <Text type="body" color="secondary" as="p" className="leading-relaxed">
-                      Your business enquiry directed to{' '}
+                    <Heading level={3} className="font-editorial text-3xl">
+                      Thank you, {submittedPayload.fullName}.
+                    </Heading>
+                    <Text type="body" color="secondary" as="p" className="text-sm leading-relaxed">
+                      Your request for{' '}
                       <strong className="font-semibold text-[var(--color-text-primary)]">
                         {submittedPayload.targetEntity}
                       </strong>{' '}
-                      has been validated and prepared for corporate routing. For direct correspondence
-                      with our verified dairy division, you may also write to{' '}
+                      is ready for routing. Direct dairy enquiries:{' '}
                       <Link href="mailto:info@osmdairyfarms.com">info@osmdairyfarms.com</Link>.
                     </Text>
                     <Divider />
                     <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                       <div>
-                        <dt className="text-[var(--color-text-secondary)]">Sender Email</dt>
+                        <dt className="text-[var(--color-text-secondary)]">Email</dt>
                         <dd className="font-medium text-[var(--color-text-primary)]">
                           {submittedPayload.email}
                         </dd>
@@ -171,13 +162,13 @@ export function ContactAndFooter({
                       <div>
                         <dt className="text-[var(--color-text-secondary)]">Organization</dt>
                         <dd className="font-medium text-[var(--color-text-primary)]">
-                          {submittedPayload.organization || 'Individual / Independent'}
+                          {submittedPayload.organization || 'Independent'}
                         </dd>
                       </div>
                     </dl>
                     <div className="pt-2">
                       <Button
-                        label="Submit Another Enquiry"
+                        label="New Enquiry"
                         variant="secondary"
                         size="sm"
                         onClick={handleResetForm}
@@ -187,19 +178,15 @@ export function ContactAndFooter({
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
                     <VStack gap={4}>
-                      <VStack gap={1}>
-                        <Heading level={3}>Structured Business Enquiry</Heading>
-                        <Text type="supporting" as="p">
-                          Route commercial partnership, vendor, or institutional enquiries to a
-                          specific OSM Group company or the central portfolio.
-                        </Text>
-                      </VStack>
+                      <h3 className="font-editorial text-2xl font-medium text-[var(--color-text-primary)]">
+                        Business Enquiry
+                      </h3>
 
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <TextInput
                           label="Full Name"
                           isRequired
-                          placeholder="Enter your name"
+                          placeholder="Your name"
                           value={formState.fullName}
                           onChange={(fullName) => setFormState((p) => ({ ...p, fullName }))}
                           status={
@@ -235,7 +222,7 @@ export function ContactAndFooter({
                           width="100%"
                         />
                         <Selector
-                          label="Target Group Entity"
+                          label="Target Entity"
                           isRequired
                           hasSearch
                           searchPlaceholder="Search 54 companies..."
@@ -254,10 +241,10 @@ export function ContactAndFooter({
                       </div>
 
                       <TextArea
-                        label="Enquiry Details"
+                        label="Message"
                         isRequired
                         rows={4}
-                        placeholder="Outline your commercial inquiry, sector focus, or requested documentation..."
+                        placeholder="Describe your partnership or documentation request..."
                         value={formState.message}
                         onChange={(message) => setFormState((p) => ({ ...p, message }))}
                         status={
@@ -275,13 +262,13 @@ export function ContactAndFooter({
                           type="button"
                           onClick={handleResetForm}
                         />
-                        <Button label="Submit Business Enquiry" variant="primary" type="submit" />
+                        <Button label="Submit Enquiry" variant="primary" type="submit" />
                       </HStack>
                     </VStack>
                   </form>
                 )}
               </Card>
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
@@ -289,7 +276,7 @@ export function ContactAndFooter({
       <footer className="bg-[var(--color-background-default)]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            <div className="md:col-span-4">
+            <RevealOnScroll delay={0} className="md:col-span-4">
               <VStack gap={3}>
                 <a
                   href="#hero"
@@ -297,32 +284,30 @@ export function ContactAndFooter({
                     e.preventDefault();
                     onNavigate('hero');
                   }}
-                  className="text-lg font-semibold tracking-tight text-[var(--color-text-primary)] no-underline"
+                  className="font-editorial text-2xl font-semibold tracking-tight text-[var(--color-text-primary)] no-underline"
                 >
                   OSM Group
                 </a>
-                <Text type="supporting" as="p" className="max-w-sm leading-relaxed">
-                  Corporate portfolio and 54-company registry curated from the authoritative OSM
-                  Company List and public Ministry of Corporate Affairs (MCA) records.
-                </Text>
-                <Text type="supporting" as="p" className="text-xs leading-relaxed">
-                  Internal banking details, financial figures, and personal director information are
-                  strictly omitted from public publication.
+                <Text type="supporting" as="p" className="max-w-xs text-xs leading-relaxed">
+                  54-company corporate directory curated from the authoritative roster and public
+                  MCA records.
                 </Text>
               </VStack>
-            </div>
+            </RevealOnScroll>
 
-            <div className="md:col-span-2">
+            <RevealOnScroll delay={0.06} className="md:col-span-2">
               <VStack gap={2}>
-                <Text type="label" color="secondary">
-                  Navigation
-                </Text>
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-text-secondary)] uppercase">
+                  Sections
+                </p>
                 {[
-                  { id: 'about', label: 'About Group' },
-                  { id: 'overview', label: 'Group Overview' },
-                  { id: 'industries', label: 'Industries' },
-                  { id: 'directory', label: '54-Entity Directory' },
+                  { id: 'about', label: 'About' },
+                  { id: 'industries', label: 'Verticals' },
+                  { id: 'showcase', label: 'Corridor' },
+                  { id: 'timeline', label: 'Timeline' },
+                  { id: 'directory', label: 'Directory' },
                   { id: 'ecosystem', label: 'Ecosystem' },
+                  { id: 'faq', label: 'FAQ' },
                   { id: 'contact', label: 'Contact' },
                 ].map((link) => (
                   <a
@@ -332,55 +317,52 @@ export function ContactAndFooter({
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
-                    className="text-sm text-[var(--color-text-secondary)] no-underline transition-colors hover:text-[var(--color-text-primary)]"
+                    className="text-xs text-[var(--color-text-secondary)] no-underline transition-colors hover:text-[var(--color-text-primary)]"
                   >
                     {link.label}
                   </a>
                 ))}
               </VStack>
-            </div>
+            </RevealOnScroll>
 
-            <div className="md:col-span-3">
+            <RevealOnScroll delay={0.12} className="md:col-span-3">
               <VStack gap={2}>
-                <Text type="label" color="secondary">
-                  Industry Verticals
-                </Text>
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-text-secondary)] uppercase">
+                  Verticals
+                </p>
                 {SECTORS.map((sector) => (
                   <button
                     key={sector.id}
                     type="button"
                     onClick={() => onSelectSectorAndScroll(sector.id)}
-                    className="text-left text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+                    className="text-left text-xs text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
                   >
                     {sector.code}. {sector.shortName}
                   </button>
                 ))}
               </VStack>
-            </div>
+            </RevealOnScroll>
 
-            <div className="md:col-span-3">
+            <RevealOnScroll delay={0.18} className="md:col-span-3">
               <VStack gap={2}>
-                <Text type="label" color="secondary">
-                  Verified Hubs &amp; Links
-                </Text>
-                <Text type="supporting" as="p" className="text-sm leading-relaxed">
-                  ROC Pune · ROC Mumbai · ROC Bangalore · ROC Hyderabad · ROC Ahmedabad
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-[var(--color-text-secondary)] uppercase">
+                  Jurisdictions
+                </p>
+                <Text type="supporting" as="p" className="text-xs leading-relaxed">
+                  ROC Pune · Mumbai · Bangalore · Hyderabad · Ahmedabad
                 </Text>
                 <Divider />
-                <Text type="supporting" className="text-xs">
-                  Verified Subsidiary Portal:
-                </Text>
                 <Link href="https://osmdairyfarms.com" isExternalLink>
                   osmdairyfarms.com
                 </Link>
               </VStack>
-            </div>
+            </RevealOnScroll>
           </div>
 
-          <Divider className="my-8" />
+          <AnimatedRule className="my-8" />
 
-          <div className="flex flex-col justify-between gap-4 text-xs text-[var(--color-text-secondary)] sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} OSM Group Corporate Directory. All 54 listed entities represented.</p>
+          <div className="flex flex-col justify-between gap-3 text-xs text-[var(--color-text-secondary)] sm:flex-row sm:items-center">
+            <p>© {new Date().getFullYear()} OSM Group · 54 Listed Entities.</p>
             <p>Public MCA &amp; Official Portal Verification</p>
           </div>
         </div>
